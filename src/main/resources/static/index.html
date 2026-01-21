@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Search Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="pokeball-icon"></div>
+                <h1>Pokedex</h1>
+            </div>
+            <p class="subtitle">Search for any Pokemon by name or ID</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="e.g. Pikachu, Charizard, 150..." autocomplete="off">
+                <button id="search-btn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            <div id="error-message" class="error-message hidden">Pokemon not found. Please try again.</div>
+        </section>
+
+        <main id="result-container" class="result-container hidden">
+            <div class="pokemon-card">
+                <div class="card-header">
+                    <h2 id="pokemon-name" class="pokemon-name">Pikachu</h2>
+                    <span id="pokemon-id" class="pokemon-id">#025</span>
+                </div>
+                
+                <div class="card-visuals">
+                    <div class="pokemon-image-container">
+                        <img id="pokemon-img" class="pokemon-img" src="" alt="Pokemon Sprite">
+                    </div>
+                    <div class="types-container" id="types-container">
+                        <!-- Types injected here -->
+                    </div>
+                </div>
+
+                <div class="card-details">
+                    <div class="measurements">
+                        <div class="measurement">
+                            <span class="label">Height</span>
+                            <span class="value" id="pokemon-height">0.4m</span>
+                        </div>
+                        <div class="measurement">
+                            <span class="label">Weight</span>
+                            <span class="value" id="pokemon-weight">6.0kg</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h3>Base Stats</h3>
+                        <div class="stats-grid" id="stats-grid">
+                            <!-- Stats injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Catching Pokemon...</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
